@@ -1,0 +1,19 @@
+---
+
+- hostname: R1
+  vendor: Juniper
+  ip: 192.168.1.1
+  platform: MX
+
+- hostname: R2
+  vendor: Cisco
+  platform: ISR
+
+- hostname: R3
+  vendor: Huawei
+  ip: 192.168.1.3
+  platform: CE
+
+- hostname: R4
+  vendor: Unknown
+  ip: 192.168.1.4
