@@ -34,7 +34,7 @@ development, automation, and infrastructure management.
 | Week | Learning Focus | Status |
 |---|---|---|
 | Week 01 | Git and GitHub Fundamentals | Completed |
-| Week 02 | Python Automation | Not Started |
+| Week 02 | Python Automation | Completed 
 | Week 03 | Juniper PyEZ | Not Started |
 | Week 04 | NETCONF and REST API | Not Started |
 
