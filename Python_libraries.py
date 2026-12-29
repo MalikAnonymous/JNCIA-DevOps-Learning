@@ -2,7 +2,7 @@ import os
 import netmiko
 import xmltodict
 
-mx = {"ip":"10.10.10.10", "port":2002, "device_type":"juniper_junos", "username": "JUNOS_USER", "password": "JUNOS_PASS"}
+mx = {"ip":"10.10.10.10", "port":2002, "device_type":"juniper_junos", "username": "os.environ['JUNOS_USER']", "password": "os.environ['JUNOS_PASS']"}
 
 SSHConnect = netmiko.ssh_dispatcher(device_type=mx['device_type'])
 
