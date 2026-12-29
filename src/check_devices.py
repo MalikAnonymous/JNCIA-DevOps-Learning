@@ -36,3 +36,25 @@ for device in devices:
             print(f"Unknown vendor for device: {device['hostname']}")
 
 
+#===============================================================================
+
+# Use of Function to check if the required fields are present in the device dictionary
+
+required = ["hostname", "vendor", "ip"]
+
+def connect_to_device(devices):
+    missing = []
+    for device in devices:
+        for fields in required:
+            if fields not in device:
+                missing.append(fields)
+    return missing
+
+
+for device in devices:
+    result = connect_to_device([device])
+    if not result:
+        print(f"Device {device['hostname']} is OK")
+    else:
+        print(f"Device {device['hostname']} is missing fields: {', '.join(result)}")
+
