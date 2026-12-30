@@ -6,5 +6,5 @@
 | Git | 2 | |
 | REST API | 2 | |
 | NETCONF / PyEZ | 2 | |
-| Ansible | ? | |
+| Ansible | 3 | |
 | Linux | 2 | |

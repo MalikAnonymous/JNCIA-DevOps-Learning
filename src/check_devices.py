@@ -14,15 +14,19 @@ def find_missing(device):
 
 
 def main():
-    with open(inventory) as f:
-        devices = yaml.safe_load(f)
-    print(f"Loaded {len(devices)} devices from {inventory.name}")
-    for device in devices:
-        result = find_missing(device)
-        if result:
-            print(f"Device {device.get('hostname', 'Unknown')} is missing required fields: {', '.join(result)}")
-        else:
-            print(f"Device {device['hostname']} has all required fields.")
+    try:
+        with open(inventory) as f:
+            devices = yaml.safe_load(f)
+    except FileNotFoundError:
+        print(f"Error: {inventory} was not found")
+    else:
+        print(f"Loaded {len(devices)} devices from {inventory.name}")
+        for device in devices:
+            result = find_missing(device)
+            if result:
+                print(f"Device {device.get('hostname', 'Unknown')} is missing required fields: {', '.join(result)}")
+            else:
+                print(f"Device {device['hostname']} has all required fields.")
 
 
 if __name__ == "__main__":
