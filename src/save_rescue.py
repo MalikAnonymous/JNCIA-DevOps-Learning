@@ -16,9 +16,10 @@ try:
         print(dev.facts["hostname"])
         cu = Config(dev)
         cu.rescue(action="save") # Save the current configuration as a rescue configuration
-        print(dev.facts["hostname"], dev.facts["model"])
+        print(f"Rescue configuration saved on {dev.facts['hostname']}")
 except ConnectAuthError:
     print(f"Error: wrong username or password for {host}")
 except ConnectError as err:
     print(f"Error: could not connect to {host}: {err}")
+
 
