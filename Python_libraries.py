@@ -20,3 +20,4 @@ print("Device model is: {} and serial number is: {}".format(
 
 
 
+
