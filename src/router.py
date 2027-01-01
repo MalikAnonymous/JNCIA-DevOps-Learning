@@ -1,5 +1,6 @@
 import yaml
 from check_devices import find_missing, inventory
+import logging
 
 
 class Router:
@@ -13,13 +14,18 @@ class Router:
 
 
 def main():
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(message)s",
+    )
     with open(inventory) as f:
         devices = yaml.safe_load(f)
+        logging.info(f"Loaded {len(devices)} devices")
 
     for device in devices:
         result = find_missing(device)
         if result:
-            print(f"Device {device.get('hostname', 'Unknown')} is missing required fields: {', '.join(result)}")
+            logging.warning(f"Device {device.get('hostname', 'Unknown')} is missing required fields: {', '.join(result)}")
         else:
             router = Router(device["hostname"], device["vendor"], device["ip"])
             print(router.summary())
